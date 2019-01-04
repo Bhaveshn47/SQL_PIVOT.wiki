@@ -6,11 +6,11 @@ You can use the PIVOT and UNPIVOT relational operators to change a table-valued 
 ### Dynamic PIVOT Query
 To make the above Static PIVOT query to dynamic, basically we have to remove the hardcoded PIVOT column names specified in the PIVOT operators PIVOT columns IN clause. Below query demonstrates this.
 
-1. 1. DECLARE @DynamicPivotQuery AS NVARCHAR(MAX)
+ DECLARE @DynamicPivotQuery AS NVARCHAR(MAX)
 
-1. 1. DECLARE @ColumnName AS NVARCHAR(MAX)
-1. 1.  
-1. 1. --Get distinct values of the PIVOT Column 
+ DECLARE @ColumnName AS NVARCHAR(MAX)
+ 
+--Get distinct values of the PIVOT Column 
 
  SELECT @ColumnName= ISNULL(@ColumnName + ',','') 
        + QUOTENAME(Course)
